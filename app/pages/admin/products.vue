@@ -182,7 +182,9 @@
             <div v-for="(url, idx) in form.imageUrls" :key="idx" class="relative w-20 h-20 rounded border overflow-hidden group">
               <img :src="getFullImageUrl(url)" class="w-full h-full object-cover" />
               <button
-                @click="removeImageUrl(idx)"
+                type="button"
+                @click.stop.prevent="removeImageUrl(idx)"
+                aria-label="删除轮播图片"
                 class="absolute top-0 right-0 bg-red-500 text-white w-5 h-5 flex items-center justify-center text-xs opacity-0 group-hover:opacity-100 transition-opacity"
               >×</button>
             </div>

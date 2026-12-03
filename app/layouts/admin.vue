@@ -22,6 +22,15 @@
             </span>
             <span>看板</span>
           </el-menu-item>
+          <el-sub-menu index="crm-management">
+            <template #title>
+              <span class="menu-icon">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </span>
+              <span>CRM 管理</span>
+            </template>
           <el-menu-item index="/admin/crm/customers">
             <span class="menu-icon">
               <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -62,6 +71,20 @@
             </span>
             <span>用户</span>
           </el-menu-item>
+          </el-sub-menu>
+
+          <el-sub-menu index="quotations">
+            <template #title>
+              <span class="menu-icon">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5l5 5v11a2 2 0 01-2 2z" />
+                </svg>
+              </span>
+              <span>报价管理</span>
+            </template>
+            <el-menu-item index="/admin/quotations/new">新建报价</el-menu-item>
+            <el-menu-item index="/admin/quotations">报价记录</el-menu-item>
+          </el-sub-menu>
 
           <el-sub-menu index="cms" v-if="showCms">
             <template #title>
@@ -266,6 +289,8 @@ const tabNameMap = {
   '/admin/crm/orders': { name: 'crm-orders', title: '订单管理', path: '/admin/crm/orders' },
   '/admin/crm/after-sales': { name: 'crm-after-sales', title: '售后问题', path: '/admin/crm/after-sales' },
   '/admin/crm/users': { name: 'crm-users', title: '用户管理', path: '/admin/crm/users' },
+  '/admin/quotations': { name: 'quotations', title: '报价记录', path: '/admin/quotations' },
+  '/admin/quotations/new': { name: 'quotation-new', title: '新建报价', path: '/admin/quotations/new' },
   '/admin/categories': { name: 'categories', title: '分类管理', path: '/admin/categories' },
   '/admin/products': { name: 'products', title: '产品管理', path: '/admin/products' },
   '/admin/news': { name: 'news', title: '新闻管理', path: '/admin/news' },
@@ -283,6 +308,7 @@ const resolveTab = (path) => {
   if (tabNameMap[path]) return tabNameMap[path]
   if (path.startsWith('/admin/crm/customers/')) return { name: 'crm-customer-detail', title: '客户详情', path }
   if (path.startsWith('/admin/crm/inquiries/')) return { name: 'crm-inquiry-detail', title: '询盘详情', path }
+  if (path.startsWith('/admin/quotations/') && path !== '/admin/quotations/new') return { name: 'quotation-edit', title: '编辑报价', path }
   return null
 }
 
@@ -382,6 +408,11 @@ const logout = () => {
   border-right: 1px solid rgba(255, 255, 255, 0.05);
   overflow-y: auto;
   height: 100vh;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.admin-aside::-webkit-scrollbar {
+  display: none;
 }
 .menu-section {
   padding: 16px 20px 6px;

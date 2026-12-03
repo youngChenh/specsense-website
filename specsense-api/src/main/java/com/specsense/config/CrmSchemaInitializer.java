@@ -158,6 +158,59 @@ public class CrmSchemaInitializer {
                 "INDEX idx_resolved (resolved)" +
                 ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 
+        jdbcTemplate.execute("CREATE TABLE IF NOT EXISTS quotation (" +
+                "id BIGINT PRIMARY KEY AUTO_INCREMENT," +
+                "quote_no VARCHAR(50) NOT NULL UNIQUE," +
+                "status VARCHAR(20) DEFAULT 'DRAFT'," +
+                "customer_id BIGINT," +
+                "owner_id BIGINT," +
+                "customer_company VARCHAR(200)," +
+                "customer_contact VARCHAR(100)," +
+                "customer_email VARCHAR(200)," +
+                "customer_country VARCHAR(100)," +
+                "customer_address VARCHAR(500)," +
+                "customer_phone VARCHAR(50)," +
+                "currency VARCHAR(10) DEFAULT 'USD'," +
+                "incoterm VARCHAR(20) DEFAULT 'FOB'," +
+                "freight DECIMAL(14,2) DEFAULT 0," +
+                "discount DECIMAL(14,2) DEFAULT 0," +
+                "subtotal DECIMAL(14,2) DEFAULT 0," +
+                "total_amount DECIMAL(14,2) DEFAULT 0," +
+                "total_cost DECIMAL(14,2) DEFAULT 0," +
+                "gross_profit DECIMAL(14,2) DEFAULT 0," +
+                "gross_margin DECIMAL(8,2) DEFAULT 0," +
+                "payment_terms VARCHAR(500)," +
+                "delivery_time VARCHAR(300)," +
+                "warranty VARCHAR(300)," +
+                "validity_days INT DEFAULT 30," +
+                "remark TEXT," +
+                "created_at DATETIME DEFAULT CURRENT_TIMESTAMP," +
+                "updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP," +
+                "confirmed_at DATETIME," +
+                "INDEX idx_quote_owner (owner_id)," +
+                "INDEX idx_quote_customer (customer_id)," +
+                "INDEX idx_quote_status (status)," +
+                "INDEX idx_quote_updated (updated_at)" +
+                ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
+        jdbcTemplate.execute("CREATE TABLE IF NOT EXISTS quotation_item (" +
+                "id BIGINT PRIMARY KEY AUTO_INCREMENT," +
+                "quotation_id BIGINT NOT NULL," +
+                "product_id BIGINT," +
+                "product_name VARCHAR(300)," +
+                "model VARCHAR(200)," +
+                "specification TEXT," +
+                "image_url VARCHAR(500)," +
+                "quantity DECIMAL(12,2) DEFAULT 1," +
+                "unit_price DECIMAL(14,2) DEFAULT 0," +
+                "discount_rate DECIMAL(8,2) DEFAULT 0," +
+                "purchase_cost DECIMAL(14,2) DEFAULT 0," +
+                "line_total DECIMAL(14,2) DEFAULT 0," +
+                "sort_order INT DEFAULT 0," +
+                "remark VARCHAR(500)," +
+                "INDEX idx_quote_item (quotation_id)" +
+                ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
         log.info("CRM schema ensured");
     }
 

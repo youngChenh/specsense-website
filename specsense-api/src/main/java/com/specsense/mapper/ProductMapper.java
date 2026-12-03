@@ -21,13 +21,15 @@ public interface ProductMapper {
             "<if test='categoryKey != null'> AND p.category_id IN (SELECT id FROM category_tree)</if>" +
             "<if test='featured != null'> AND p.featured = #{featured}</if>" +
             "<if test='keyword != null and keyword != \"\"'> " +
-            " AND (p.name_en LIKE CONCAT('%', #{keyword}, '%') OR p.name_zh LIKE CONCAT('%', #{keyword}, '%'))" +
+            " AND (p.name_en LIKE CONCAT('%', #{keyword}, '%') OR p.name_zh LIKE CONCAT('%', #{keyword}, '%')" +
+            " OR p.slug LIKE CONCAT('%', #{keyword}, '%') OR p.description_en LIKE CONCAT('%', #{keyword}, '%')" +
+            " OR p.description_zh LIKE CONCAT('%', #{keyword}, '%') OR p.specs_json LIKE CONCAT('%', #{keyword}, '%'))" +
             "</if>" +
             "<choose>" +
             "<when test='keyword != null and keyword != \"\"'>" +
             " ORDER BY " +
-            "   CASE WHEN p.name_en = #{keyword} OR p.name_zh = #{keyword} THEN 0 " +
-            "        WHEN p.name_en LIKE CONCAT(#{keyword}, '%') OR p.name_zh LIKE CONCAT(#{keyword}, '%') THEN 1 " +
+            "   CASE WHEN p.name_en = #{keyword} OR p.name_zh = #{keyword} OR p.slug = #{keyword} THEN 0 " +
+            "        WHEN p.name_en LIKE CONCAT(#{keyword}, '%') OR p.name_zh LIKE CONCAT(#{keyword}, '%') OR p.slug LIKE CONCAT(#{keyword}, '%') THEN 1 " +
             "        ELSE 2 END, " +
             "   p.sort_order" +
             "</when>" +
@@ -70,7 +72,9 @@ public interface ProductMapper {
             "<if test='categoryKey != null'> AND p.category_id IN (SELECT id FROM category_tree)</if>" +
             "<if test='featured != null'> AND p.featured = #{featured}</if>" +
             "<if test='keyword != null and keyword != \"\"'> " +
-            " AND (p.name_en LIKE CONCAT('%', #{keyword}, '%') OR p.name_zh LIKE CONCAT('%', #{keyword}, '%'))" +
+            " AND (p.name_en LIKE CONCAT('%', #{keyword}, '%') OR p.name_zh LIKE CONCAT('%', #{keyword}, '%')" +
+            " OR p.slug LIKE CONCAT('%', #{keyword}, '%') OR p.description_en LIKE CONCAT('%', #{keyword}, '%')" +
+            " OR p.description_zh LIKE CONCAT('%', #{keyword}, '%') OR p.specs_json LIKE CONCAT('%', #{keyword}, '%'))" +
             "</if>" +
             "</script>")
     long count(@Param("categoryId") Long categoryId,

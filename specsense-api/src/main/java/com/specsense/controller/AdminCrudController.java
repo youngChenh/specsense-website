@@ -98,6 +98,18 @@ public class AdminCrudController {
         return Result.success(productService.getList(null, null, null, null, 1, 1000, "en").getData());
     }
 
+    @GetMapping("/products/page")
+    public Result<PageResult<List<ProductDTO>>> pageProducts(
+            @RequestParam(required = false) String keyword,
+            @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "30") int pageSize,
+            HttpServletRequest request) {
+        if (!authenticate(request)) return Result.error(401, "Unauthorized");
+        int safePage = Math.max(1, page);
+        int safeSize = Math.min(100, Math.max(1, pageSize));
+        return Result.success(productService.getList(null, null, null, keyword, safePage, safeSize, "en"));
+    }
+
     @PostMapping("/products")
     public Result<Void> createProduct(@RequestBody Product product, HttpServletRequest request) {
         if (!authenticate(request)) return Result.error(401, "Unauthorized");

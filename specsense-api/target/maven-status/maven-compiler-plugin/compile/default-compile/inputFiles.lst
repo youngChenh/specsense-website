@@ -1,5 +1,6 @@
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\controller\BannerController.java
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\model\entity\Banner.java
+D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\model\entity\Quotation.java
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\controller\ServiceController.java
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\controller\CrmController.java
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\model\vo\LoginVO.java
@@ -51,6 +52,7 @@ D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\sp
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\mapper\CrmInquiryMapper.java
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\model\entity\CrmCustomer.java
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\model\vo\FileUploadVO.java
+D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\service\QuotationService.java
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\mapper\NavigationMenuMapper.java
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\model\dto\BrandDTO.java
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\service\impl\BrandCategoryServiceImpl.java
@@ -66,6 +68,7 @@ D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\sp
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\model\dto\CrmImportRow.java
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\controller\NavigationController.java
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\model\dto\ProductSearchResultDTO.java
+D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\model\entity\QuotationItem.java
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\service\impl\NavigationMenuServiceImpl.java
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\controller\ContactController.java
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\SpecsenseApplication.java
@@ -77,6 +80,7 @@ D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\sp
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\service\NavigationMenuService.java
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\controller\CompanyInfoController.java
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\model\entity\CompanyInfo.java
+D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\controller\QuotationController.java
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\config\RedisConfig.java
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\crm\CrmAuth.java
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\model\entity\Brand.java
@@ -99,6 +103,7 @@ D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\sp
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\model\vo\PageResult.java
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\model\entity\News.java
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\service\BrandService.java
+D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\mapper\QuotationMapper.java
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\model\dto\CategoryDTO.java
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\model\entity\CrmOrder.java
 D:\Work\ForeignTrade - 副本\specsense-website\specsense-api\src\main\java\com\specsense\controller\DownloadController.java

@@ -113,6 +113,12 @@ export const useCrmApi = () => {
     disableUser: (id: number) => send(`${base()}/users/${id}/disable`, 'PUT'),
     enableUser: (id: number) => send(`${base()}/users/${id}/enable`, 'PUT'),
     resetPassword: (id: number, password: string) => send(`${base()}/users/${id}/reset-password`, 'PUT', { password }),
+    quotations: (params: any) => get(`${config.public.apiBase}/api/admin/quotations`, params),
+    quotation: (id: number) => get(`${config.public.apiBase}/api/admin/quotations/${id}`),
+    createQuotation: (body: any) => send(`${config.public.apiBase}/api/admin/quotations`, 'POST', body),
+    updateQuotation: (id: number, body: any) => send(`${config.public.apiBase}/api/admin/quotations/${id}`, 'PUT', body),
+    confirmQuotation: (id: number) => send(`${config.public.apiBase}/api/admin/quotations/${id}/confirm`, 'POST'),
+    copyQuotation: (id: number) => send(`${config.public.apiBase}/api/admin/quotations/${id}/copy`, 'POST'),
   }
 }
 
