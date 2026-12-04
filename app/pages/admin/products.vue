@@ -339,7 +339,9 @@
                 <div v-for="(url, idx) in editingModule.urls" :key="idx" class="relative w-20 h-20 rounded border overflow-hidden group">
                   <img :src="getFullImageUrl(url)" class="w-full h-full object-cover" />
                   <button
-                    @click="removeMultiImageModuleUrl(idx)"
+                    type="button"
+                    @click.stop.prevent="removeMultiImageModuleUrl(idx)"
+                    aria-label="删除模块图片"
                     class="absolute top-0 right-0 bg-red-500 text-white w-5 h-5 flex items-center justify-center text-xs opacity-0 group-hover:opacity-100 transition-opacity"
                   >×</button>
                 </div>
